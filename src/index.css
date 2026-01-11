@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    /* The Cooper Protocol - Legal Document Aesthetic */
+    --background: 45 30% 96%;
+    --foreground: 222 47% 11%;
+
+    --card: 45 40% 98%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 45 40% 98%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Navy Blue - Authority & Intelligence */
+    --primary: 222 60% 18%;
+    --primary-foreground: 45 30% 96%;
+
+    /* Gold - The Lion Rampant */
+    --secondary: 43 96% 56%;
+    --secondary-foreground: 222 60% 18%;
+
+    /* Cream Document Background */
+    --muted: 45 25% 92%;
+    --muted-foreground: 222 30% 40%;
+
+    /* Gold Accent */
+    --accent: 43 96% 56%;
+    --accent-foreground: 222 60% 18%;
+
+    /* Strike Red */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 45 30% 96%;
+
+    /* Success Green */
+    --success: 142 70% 35%;
+    --success-foreground: 45 30% 96%;
+
+    --border: 222 20% 85%;
+    --input: 222 20% 85%;
+    --ring: 43 96% 56%;
+
+    --radius: 0.375rem;
+
+    /* Custom Protocol Colors */
+    --protocol-navy: 222 60% 18%;
+    --protocol-gold: 43 96% 56%;
+    --protocol-cream: 45 40% 98%;
+    --protocol-parchment: 45 30% 94%;
+    --protocol-ink: 222 47% 11%;
+    --protocol-copper: 25 85% 45%;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(43 96% 56%), hsl(35 95% 50%));
+    --gradient-navy: linear-gradient(180deg, hsl(222 60% 18%), hsl(222 60% 12%));
+    --gradient-parchment: linear-gradient(180deg, hsl(45 40% 98%), hsl(45 30% 94%));
+
+    /* Shadows */
+    --shadow-document: 0 4px 20px -4px hsl(222 60% 18% / 0.15);
+    --shadow-gold-glow: 0 0 30px hsl(43 96% 56% / 0.3);
+    --shadow-stamp: 2px 2px 0 hsl(222 60% 18% / 0.1);
+
+    /* Sidebar */
+    --sidebar-background: 222 60% 18%;
+    --sidebar-foreground: 45 30% 96%;
+    --sidebar-primary: 43 96% 56%;
+    --sidebar-primary-foreground: 222 60% 18%;
+    --sidebar-accent: 222 50% 25%;
+    --sidebar-accent-foreground: 45 30% 96%;
+    --sidebar-border: 222 50% 25%;
+    --sidebar-ring: 43 96% 56%;
+  }
+
+  .dark {
+    --background: 222 60% 8%;
+    --foreground: 45 30% 96%;
+
+    --card: 222 55% 12%;
+    --card-foreground: 45 30% 96%;
+
+    --popover: 222 55% 12%;
+    --popover-foreground: 45 30% 96%;
+
+    --primary: 43 96% 56%;
+    --primary-foreground: 222 60% 8%;
+
+    --secondary: 222 50% 20%;
+    --secondary-foreground: 45 30% 96%;
+
+    --muted: 222 50% 15%;
+    --muted-foreground: 45 20% 70%;
+
+    --accent: 43 96% 56%;
+    --accent-foreground: 222 60% 8%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 45 30% 96%;
+
+    --border: 222 40% 20%;
+    --input: 222 40% 20%;
+    --ring: 43 96% 56%;
+
+    --protocol-cream: 222 55% 12%;
+    --protocol-parchment: 222 50% 15%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .document-card {
+    @apply bg-card border border-border rounded-lg shadow-document p-6;
+    background: linear-gradient(180deg, hsl(var(--card)), hsl(var(--protocol-parchment)));
+  }
+
+  .protocol-seal {
+    @apply relative inline-flex items-center justify-center;
+  }
+
+  .protocol-seal::before {
+    content: '';
+    @apply absolute inset-0 rounded-full;
+    background: var(--gradient-gold);
+    filter: blur(20px);
+    opacity: 0.4;
+  }
+
+  .clause-toggle {
+    @apply transition-all duration-300;
+  }
+
+  .clause-toggle[data-state="checked"] {
+    box-shadow: var(--shadow-gold-glow);
+  }
+
+  .stamp {
+    @apply font-serif font-bold uppercase tracking-wider;
+    transform: rotate(-5deg);
+    text-shadow: var(--shadow-stamp);
+  }
+
+  .typewriter {
+    overflow: hidden;
+    white-space: nowrap;
+    animation: typing 2s steps(30, end);
+  }
+
+  @keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+  }
+
+  .knock-pulse {
+    animation: knock 0.15s ease-in-out;
+  }
+
+  @keyframes knock {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .float-gentle {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .glow-gold {
+    box-shadow: var(--shadow-gold-glow);
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .font-serif {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-sans {
+    font-family: 'Source Sans 3', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .pattern-grid {
+    background-image: 
+      linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: white !important;
+  }
+  
+  [class*="print:hidden"] {
+    display: none !important;
+  }
+}
